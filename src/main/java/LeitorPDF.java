@@ -75,7 +75,8 @@ public class LeitorPDF  {
                 if (i < boletosPagina.size() - 1) {
                     fim = boletosPagina.get(i + 1).inicioBoleto();
                 } else {
-                    fim = 550;
+                    int finalPagina = linhas.keySet().stream().max(Integer::compareTo).orElse(550);
+                    fim = finalPagina + 15;
                 }
 
                 lista.add(new DadosBoletoUnitario(atual.codigoUC(), document, inicio - 10, fim - 8));
@@ -91,7 +92,7 @@ public class LeitorPDF  {
             PDPage paginaOriginal = documentoOriginal.getPage(0);
             PDRectangle mediaBox = paginaOriginal.getMediaBox();
 
-            float margemTopo = 20f;
+            float margemTopo = 10f;
             float margemBaixo = 10f;
             float largura = mediaBox.getWidth();
             float alturaPagina = mediaBox.getHeight();
