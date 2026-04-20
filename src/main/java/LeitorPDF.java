@@ -66,11 +66,13 @@ public class LeitorPDF  {
             }
 
             boletosPagina.sort(Comparator.comparingInt(DadosBoletoUnitario::inicioBoleto));
+            int contadorCodigoUC = 1;
 
             for (int i = 0; i < boletosPagina.size(); i++) {
                 DadosBoletoUnitario atual = boletosPagina.get(i);
                 int inicio = atual.inicioBoleto();
                 int fim;
+                String codigoUC = atual.codigoUC();
 
                 if (i < boletosPagina.size() - 1) {
                     fim = boletosPagina.get(i + 1).inicioBoleto();
@@ -79,8 +81,15 @@ public class LeitorPDF  {
                     fim = finalPagina + 15;
                 }
 
-                lista.add(new DadosBoletoUnitario(atual.codigoUC(), document, inicio - 10, fim - 8));
+                if(lista.stream().anyMatch(b -> b.codigoUC().equals(atual.codigoUC()))) {
+                    codigoUC += "_" + contadorCodigoUC;
+                    contadorCodigoUC++;
+                }
+
+                lista.add(new DadosBoletoUnitario(codigoUC, document, inicio - 10, fim - 8));
             }
+
+
         }
 
         return lista;
